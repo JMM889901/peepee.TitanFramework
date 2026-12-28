@@ -629,7 +629,8 @@ void function LoadPersistentPilotLoadout(table Table)
         print("No fileName in loadout") //To account for double-loading bug
         return
     }
-    array<string> modTypes = ["Mod1", "Mod2", "Mod3", "SkinIndex", "CamoIndex"]//I love creating a new identical array every time for no reason
+    array<string> modTypes = ["Mod1", "Mod2", "Mod3"]//I love creating a new identical array every time for no reason
+    array<string> indexTypes = ["SkinIndex", "CamoIndex"]
     int index = GetModdedLoadoutNameIndex(expect string(Table["fileName"]))
     if(index >= NUM_PERSISTENT_PILOT_LOADOUTS)
     {
@@ -661,7 +662,7 @@ void function LoadPersistentPilotLoadout(table Table)
                         loadout.loadout[(expect string(key) + modType)] <- "none"
                         continue
                     }
-                    
+
                     if( !ItemDefined( expect string(loadoutTable[(expect string(key) + modType)] ) ) )
                     {
                         loadout.loadout[(expect string(key) + modType)] <- "none"
@@ -677,6 +678,23 @@ void function LoadPersistentPilotLoadout(table Table)
                     if( shouldPrintDevStuff() )
                         print("Setting " + expect string(key) + modType + " to " + expect string(loadoutTable[(expect string(key) + modType)]))
                     loadout.loadout[(expect string(key) + modType)] <- expect string(loadoutTable[(expect string(key) + modType)])
+
+                }
+                foreach(string indexType in indexTypes)
+                {
+                    if( !( expect string(key) + indexType in loadoutTable ) )
+                    {
+                        loadout.loadout[(expect string(key) + indexType)] <- "none"
+                        continue
+                    }
+
+                    int camoIndex = (expect string(loadoutTable[(expect string(key) + indexType)] )).tointeger()
+	                if (camoIndex <= 0)
+                    {
+                        loadout.loadout[(expect string(key) + indexType)] <- "none"
+                        continue
+                    }
+                    loadout.loadout[(expect string(key) + indexType)] <- expect string(loadoutTable[(expect string(key) + indexType)])
 
                 }
             case "primary":
