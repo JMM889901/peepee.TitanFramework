@@ -171,6 +171,19 @@ bool function IsValidSetFile(string name, string property, TitanLoadoutDef valid
 }
 bool function ValidPilotLoadoutValue(string name, string property) //This is strictly a none-ordered check, meaning we cant rely on other values for validation, attachments must be handled in ValidPilotLoadoutAttachment
 {
+	switch( property  )
+	{
+		case "skinIndex":
+		case "primeSkinIndex":
+		case "primaryCamoIndex":
+		case "primarySkinIndex":
+		case "secondaryCamoIndex":
+		case "secondarySkinIndex":
+		case "weapon3SkinIndex":
+		case "weapon3CamoIndex":
+			print("Validating property: " + property + " with value: " + name)
+			return name.tointeger() > 0
+	}
 	if(!IsValidPilotLoadoutProperty(property))
 		return false
 	if( IsSubItemType(GetItemTypeFromPilotLoadoutProperty(property)) )
@@ -203,7 +216,9 @@ bool function ValidPilotLoadoutAttachment(string item, string property, string p
 	return false //This should never happen, this should only be called on subitems
 	//i COULD combine the check for duplicate attachments in here, but i dont want to
 }
-array<string> modTypes = ["Mod1", "Mod2", "Mod3", "SkinIndex", "CamoIndex"]
+array<string> modTypes = ["Mod1", "Mod2", "Mod3"]
+array<string> indexTypes = ["SkinIndex", "CamoIndex"]
+
 bool function ValidPilotWeaponAttchmentCombination( string parentRef, array<string> mods, string attachment = "" )
 {
 	if( !ItemDefined( parentRef ) )
